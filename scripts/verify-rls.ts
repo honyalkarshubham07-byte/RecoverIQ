@@ -10,9 +10,9 @@ const password = process.env.SEED_PASSWORD!;
 const USERS = [
   { email: "rahul.shinde@recoveriq.demo", label: "Agent (Pune)", profiles: 1, seesAudit: false },
   { email: "neha.patil@recoveriq.demo", label: "L2 Manager (Pune)", profiles: 4, seesAudit: false },
-  { email: "vikram.joshi@recoveriq.demo", label: "L1 Manager (Maharashtra)", profiles: 7, seesAudit: false },
-  { email: "suresh.gowda@recoveriq.demo", label: "L1 Manager (Karnataka)", profiles: 1, seesAudit: false },
-  { email: "anita.kulkarni@recoveriq.demo", label: "Executive", profiles: 9, seesAudit: true },
+  { email: "vikram.joshi@recoveriq.demo", label: "L1 Manager (Maharashtra)", profiles: 8, seesAudit: false },
+  { email: "suresh.gowda@recoveriq.demo", label: "L1 Manager (Karnataka)", profiles: 7, seesAudit: false },
+  { email: "anita.kulkarni@recoveriq.demo", label: "Executive", profiles: 23, seesAudit: true },
 ];
 
 let failed = false;

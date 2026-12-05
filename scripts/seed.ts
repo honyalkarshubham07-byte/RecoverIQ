@@ -56,6 +56,31 @@ const USERS: SeedUser[] = [
     agent: { pin: "411038", lat: 18.5074, lng: 73.8077, buckets: ["0-30", "31-60"] } },
   { email: "imran.sheikh@recoveriq.demo", name: "Imran Sheikh", role: "agent", region: "Maharashtra", branch: "Nagpur - Sitabuldi",
     agent: { pin: "440010", lat: 21.1458, lng: 79.0882 } },
+      { email: "sachin.wankhede@recoveriq.demo", name: "Sachin Wankhede", role: "agent", region: "Maharashtra", branch: "Nagpur - Sitabuldi",
+    agent: { pin: "440012", lat: 21.1498, lng: 79.0806 } },
+
+  { email: "kavya.rao@recoveriq.demo", name: "Kavya Rao", role: "l2_manager", region: "Karnataka", branch: "Bengaluru - Indiranagar" },
+  { email: "mahesh.hegde@recoveriq.demo", name: "Mahesh Hegde", role: "l2_manager", region: "Karnataka", branch: "Mysuru - Saraswathipuram" },
+  { email: "arjun.naik@recoveriq.demo", name: "Arjun Naik", role: "agent", region: "Karnataka", branch: "Bengaluru - Indiranagar",
+    agent: { pin: "560038", lat: 12.9784, lng: 77.6408 } },
+  { email: "divya.shetty@recoveriq.demo", name: "Divya Shetty", role: "agent", region: "Karnataka", branch: "Bengaluru - Indiranagar",
+    agent: { pin: "560068", lat: 12.9081, lng: 77.6238 } },
+  { email: "kiran.murthy@recoveriq.demo", name: "Kiran Murthy", role: "agent", region: "Karnataka", branch: "Mysuru - Saraswathipuram",
+    agent: { pin: "570009", lat: 12.3051, lng: 76.6551 } },
+  { email: "latha.bhat@recoveriq.demo", name: "Latha Bhat", role: "agent", region: "Karnataka", branch: "Mysuru - Saraswathipuram",
+    agent: { pin: "570001", lat: 12.3079, lng: 76.6492, buckets: ["61-90", "90+"] } },
+
+  { email: "hiral.shah@recoveriq.demo", name: "Hiral Shah", role: "l1_manager", region: "Gujarat" },
+  { email: "jignesh.desai@recoveriq.demo", name: "Jignesh Desai", role: "l2_manager", region: "Gujarat", branch: "Ahmedabad - Navrangpura" },
+  { email: "mitesh.patel@recoveriq.demo", name: "Mitesh Patel", role: "l2_manager", region: "Gujarat", branch: "Surat - Athwa" },
+  { email: "chirag.trivedi@recoveriq.demo", name: "Chirag Trivedi", role: "agent", region: "Gujarat", branch: "Ahmedabad - Navrangpura",
+    agent: { pin: "380009", lat: 23.0396, lng: 72.5614 } },
+  { email: "nirali.vyas@recoveriq.demo", name: "Nirali Vyas", role: "agent", region: "Gujarat", branch: "Ahmedabad - Navrangpura",
+    agent: { pin: "380015", lat: 23.0225, lng: 72.5714 } },
+  { email: "dhruv.parmar@recoveriq.demo", name: "Dhruv Parmar", role: "agent", region: "Gujarat", branch: "Surat - Athwa",
+    agent: { pin: "395001", lat: 21.1702, lng: 72.8311 } },
+  { email: "komal.solanki@recoveriq.demo", name: "Komal Solanki", role: "agent", region: "Gujarat", branch: "Surat - Athwa",
+    agent: { pin: "395007", lat: 21.1594, lng: 72.7706 } },
 ];
 
 async function main() {
