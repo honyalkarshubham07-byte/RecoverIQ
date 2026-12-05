@@ -12,7 +12,9 @@
     "import:demo": "tsx scripts/import-demo.ts",
     "verify:intake": "tsx scripts/verify-intake.ts",
     "engine:run": "tsx scripts/run-engine.ts",
-    "verify:engine": "tsx scripts/verify-engine.ts"
+    "verify:engine": "tsx scripts/verify-engine.ts",
+    "sweep:promises": "tsx scripts/run-sweep.ts",
+    "verify:field": "tsx scripts/verify-field.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

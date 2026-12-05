@@ -80,19 +80,49 @@ async function main() {
   check("score equals the sum of its stored reasons", latest.size === sample.length && sumOk, `${latest.size}/${sample.length}`);
 
   // 4. Learning inputs move the score, and it recovers
+  const { data: nonAgent } = await admin
+  .from("profiles")
+  .select("id")
+  .in("role", ["l2_manager", "l1_manager", "executive"])
+  .limit(1)
+  .single();
+const creatorId = nonAgent?.id ?? agents![0].id;
   const target = open.find((r) => r.channel === "digital" && r.status === "new");
   if (!target) {
     check("a digital case exists for the broken-promise test", false);
   } else {
     const before = target.risk_score!;
     try {
-      const ins = await admin.from("promises_to_pay").insert(
-        [1, 2, 3].map(() => ({
-          case_id: target.id, promised_date: "2026-11-20", promised_amount: 1000,
-          status: "broken" as const, created_by: agents![0].id,
-        }))
-      );
-      check("test promises inserted", !ins.error, ins.error?.message ?? "");
+      // --- CHANGE ONLY THIS BLOCK ---
+      const futureDate = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+let insError: string | null = null;
+for (let i = 0; i < 3; i++) {
+  const ins = await admin
+    .from("promises_to_pay")
+    .insert({
+      case_id: target.id,
+      promised_date: futureDate,
+      promised_amount: 1000,
+      created_by: creatorId,
+    })
+    .select("id")
+    .single();
+  if (ins.error) {
+    insError = ins.error.message;
+    break;
+  }
+  const upd = await admin
+    .from("promises_to_pay")
+    .update({ status: "broken" })
+    .eq("id", ins.data.id);
+  if (upd.error) {
+    insError = upd.error.message;
+    break;
+  }
+}
+check("test promises inserted", !insError, insError ?? "");
+      // --- END OF CHANGE ---
+
       await call("score_cases", { p_case_ids: [target.id] });
       const { data: t2 } = await admin.from("cases").select("risk_score").eq("id", target.id).single();
       check("broken promises raise the score", t2!.risk_score! > before, `before=${before} after=${t2?.risk_score}`);
@@ -108,7 +138,6 @@ async function main() {
     check("score recovers once the promises are gone",
       t3!.risk_score === before && t3!.channel === "digital" && !t3!.assigned_agent_id);
   }
-
   // 5. Reassignment rules
   const { data: br } = await admin.from("branches").select("id,name");
   const puneId = br!.find((b) => b.name === "Pune - Shivajinagar")!.id;

@@ -136,6 +136,7 @@ export type Database = {
           created_at: string
           id: string
           language: string
+          recorded_at: string
           sentiment: number | null
           source: string
         }
@@ -147,6 +148,7 @@ export type Database = {
           created_at?: string
           id?: string
           language?: string
+          recorded_at?: string
           sentiment?: number | null
           source: string
         }
@@ -157,6 +159,7 @@ export type Database = {
           created_at?: string
           id?: string
           language?: string
+          recorded_at?: string
           sentiment?: number | null
           source?: string
         }
@@ -180,6 +183,13 @@ export type Database = {
             columns: ["case_id"]
             isOneToOne: false
             referencedRelation: "case_overview"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "borrower_notes_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_worklist"
             referencedColumns: ["id"]
           },
           {
@@ -300,6 +310,73 @@ export type Database = {
           },
         ]
       }
+      call_logs: {
+        Row: {
+          agent_id: string
+          called_at: string
+          case_id: string
+          created_at: string
+          duration_s: number
+          id: string
+          outcome: string
+        }
+        ComputedFields: never
+        Insert: {
+          agent_id: string
+          called_at?: string
+          case_id: string
+          created_at?: string
+          duration_s?: number
+          id?: string
+          outcome: string
+        }
+        Update: {
+          agent_id?: string
+          called_at?: string
+          case_id?: string
+          created_at?: string
+          duration_s?: number
+          id?: string
+          outcome?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "call_logs_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agent_workload"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "call_logs_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "call_logs_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_overview"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "call_logs_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_worklist"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "call_logs_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       case_events: {
         Row: {
           actor_id: string | null
@@ -346,6 +423,13 @@ export type Database = {
             columns: ["case_id"]
             isOneToOne: false
             referencedRelation: "case_overview"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "case_events_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_worklist"
             referencedColumns: ["id"]
           },
           {
@@ -515,6 +599,7 @@ export type Database = {
           owner_id: string | null
           raised_by: string
           reason: string
+          resolution_note: string | null
           resolved_at: string | null
           status: Database["public"]["Enums"]["dispute_status"]
         }
@@ -526,6 +611,7 @@ export type Database = {
           owner_id?: string | null
           raised_by: string
           reason: string
+          resolution_note?: string | null
           resolved_at?: string | null
           status?: Database["public"]["Enums"]["dispute_status"]
         }
@@ -536,6 +622,7 @@ export type Database = {
           owner_id?: string | null
           raised_by?: string
           reason?: string
+          resolution_note?: string | null
           resolved_at?: string | null
           status?: Database["public"]["Enums"]["dispute_status"]
         }
@@ -545,6 +632,13 @@ export type Database = {
             columns: ["case_id"]
             isOneToOne: false
             referencedRelation: "case_overview"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "disputes_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_worklist"
             referencedColumns: ["id"]
           },
           {
@@ -689,6 +783,13 @@ export type Database = {
             foreignKeyName: "nudges_case_id_fkey"
             columns: ["case_id"]
             isOneToOne: false
+            referencedRelation: "case_worklist"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "nudges_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
             referencedRelation: "cases"
             referencedColumns: ["id"]
           },
@@ -760,6 +861,13 @@ export type Database = {
             columns: ["case_id"]
             isOneToOne: false
             referencedRelation: "case_overview"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_worklist"
             referencedColumns: ["id"]
           },
           {
@@ -864,6 +972,13 @@ export type Database = {
             foreignKeyName: "promises_to_pay_case_id_fkey"
             columns: ["case_id"]
             isOneToOne: false
+            referencedRelation: "case_worklist"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promises_to_pay_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
             referencedRelation: "cases"
             referencedColumns: ["id"]
           },
@@ -943,6 +1058,13 @@ export type Database = {
             foreignKeyName: "risk_scores_case_id_fkey"
             columns: ["case_id"]
             isOneToOne: false
+            referencedRelation: "case_worklist"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "risk_scores_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
             referencedRelation: "cases"
             referencedColumns: ["id"]
           },
@@ -1003,6 +1125,13 @@ export type Database = {
             columns: ["case_id"]
             isOneToOne: false
             referencedRelation: "case_overview"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visits_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_worklist"
             referencedColumns: ["id"]
           },
           {
@@ -1141,6 +1270,66 @@ export type Database = {
           },
         ]
       }
+      case_worklist: {
+        Row: {
+          account_masked: string | null
+          assigned_agent_id: string | null
+          branch_id: string | null
+          channel: Database["public"]["Enums"]["case_channel"] | null
+          city: string | null
+          contact_attempts: number | null
+          dpd: number | null
+          dpd_bucket: string | null
+          id: string | null
+          is_default: boolean | null
+          last_contact_at: string | null
+          masked_name: string | null
+          masked_phone: string | null
+          missed_emis: number | null
+          next_action: string | null
+          open_promise_amount: number | null
+          open_promise_date: string | null
+          overdue_amount: number | null
+          overdue_since: string | null
+          pincode: string | null
+          region_id: string | null
+          risk_band: Database["public"]["Enums"]["risk_band"] | null
+          risk_score: number | null
+          state: string | null
+          status: Database["public"]["Enums"]["case_status"] | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "cases_assigned_agent_id_fkey"
+            columns: ["assigned_agent_id"]
+            isOneToOne: false
+            referencedRelation: "agent_workload"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "cases_assigned_agent_id_fkey"
+            columns: ["assigned_agent_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cases_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cases_region_id_fkey"
+            columns: ["region_id"]
+            isOneToOne: false
+            referencedRelation: "regions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       allocate_cases: {
@@ -1155,10 +1344,16 @@ export type Database = {
         Args: { p_agent_id: string; p_case_id: string; p_reason: string }
         Returns: undefined
       }
+      resolve_dispute: {
+        Args: { p_dispute_id: string; p_note: string; p_outcome: string }
+        Returns: undefined
+      }
       score_cases: {
         Args: { p_actor?: string; p_case_ids?: string[] }
         Returns: Json
       }
+      sweep_promises: { Args: { p_actor?: string }; Returns: Json }
+      sync_agent_batch: { Args: { p_items: Json }; Returns: Json }
     }
     Enums: {
       case_channel: "unrouted" | "field" | "digital"
