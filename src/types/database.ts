@@ -445,6 +445,7 @@ export type Database = {
         Row: {
           account_id: string
           account_masked: string
+          amount_recovered: number
           assigned_agent_id: string | null
           borrower_id: string
           branch_id: string
@@ -467,6 +468,7 @@ export type Database = {
         Insert: {
           account_id: string
           account_masked: string
+          amount_recovered?: number
           assigned_agent_id?: string | null
           borrower_id: string
           branch_id: string
@@ -488,6 +490,7 @@ export type Database = {
         Update: {
           account_id?: string
           account_masked?: string
+          amount_recovered?: number
           assigned_agent_id?: string | null
           borrower_id?: string
           branch_id?: string
@@ -823,11 +826,15 @@ export type Database = {
           case_id: string
           confirmed_at: string | null
           created_at: string
+          created_by: string | null
+          failure_reason: string | null
           gateway_order_id: string
           gateway_payment_id: string | null
           id: string
           method: string
+          receipt_no: string | null
           receipt_url: string | null
+          short_url: string | null
           status: Database["public"]["Enums"]["payment_status"]
         }
         ComputedFields: never
@@ -836,11 +843,15 @@ export type Database = {
           case_id: string
           confirmed_at?: string | null
           created_at?: string
+          created_by?: string | null
+          failure_reason?: string | null
           gateway_order_id: string
           gateway_payment_id?: string | null
           id?: string
           method: string
+          receipt_no?: string | null
           receipt_url?: string | null
+          short_url?: string | null
           status?: Database["public"]["Enums"]["payment_status"]
         }
         Update: {
@@ -848,11 +859,15 @@ export type Database = {
           case_id?: string
           confirmed_at?: string | null
           created_at?: string
+          created_by?: string | null
+          failure_reason?: string | null
           gateway_order_id?: string
           gateway_payment_id?: string | null
           id?: string
           method?: string
+          receipt_no?: string | null
           receipt_url?: string | null
+          short_url?: string | null
           status?: Database["public"]["Enums"]["payment_status"]
         }
         Relationships: [
@@ -875,6 +890,20 @@ export type Database = {
             columns: ["case_id"]
             isOneToOne: false
             referencedRelation: "cases"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "agent_workload"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "payments_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -1217,6 +1246,8 @@ export type Database = {
       case_overview: {
         Row: {
           account_masked: string | null
+          amount_recovered: number | null
+          amount_remaining: number | null
           assigned_agent_id: string | null
           branch_id: string | null
           channel: Database["public"]["Enums"]["case_channel"] | null
@@ -1273,6 +1304,8 @@ export type Database = {
       case_worklist: {
         Row: {
           account_masked: string | null
+          amount_recovered: number | null
+          amount_remaining: number | null
           assigned_agent_id: string | null
           branch_id: string | null
           channel: Database["public"]["Enums"]["case_channel"] | null
@@ -1334,6 +1367,19 @@ export type Database = {
     Functions: {
       allocate_cases: {
         Args: { p_actor?: string; p_branch_id?: string }
+        Returns: Json
+      }
+      apply_payment_event: {
+        Args: { p_event: Json; p_event_id: string }
+        Returns: Json
+      }
+      begin_payment: {
+        Args: {
+          p_actor: string
+          p_amount: number
+          p_case_id: string
+          p_payment_id: string
+        }
         Returns: Json
       }
       intake_overdue_accounts: {
