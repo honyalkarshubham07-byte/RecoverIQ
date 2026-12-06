@@ -1099,6 +1099,61 @@ export type Database = {
           },
         ]
       }
+      transcriptions: {
+        Row: {
+          audio_bytes: number
+          chars: number | null
+          created_at: string
+          error_code: string | null
+          id: string
+          language_detected: string | null
+          language_requested: string | null
+          provider: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          audio_bytes: number
+          chars?: number | null
+          created_at?: string
+          error_code?: string | null
+          id?: string
+          language_detected?: string | null
+          language_requested?: string | null
+          provider: string
+          status: string
+          user_id: string
+        }
+        Update: {
+          audio_bytes?: number
+          chars?: number | null
+          created_at?: string
+          error_code?: string | null
+          id?: string
+          language_detected?: string | null
+          language_requested?: string | null
+          provider?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transcriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "agent_workload"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "transcriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       visits: {
         Row: {
           accuracy_m: number | null
@@ -1263,6 +1318,7 @@ export type Database = {
           overdue_amount: number | null
           overdue_since: string | null
           pincode: string | null
+          preferred_language: string | null
           region_id: string | null
           risk_band: Database["public"]["Enums"]["risk_band"] | null
           risk_score: number | null
@@ -1311,6 +1367,8 @@ export type Database = {
           channel: Database["public"]["Enums"]["case_channel"] | null
           city: string | null
           contact_attempts: number | null
+          contact_cap: number | null
+          contacts_today: number | null
           dpd: number | null
           dpd_bucket: string | null
           id: string | null
@@ -1325,6 +1383,7 @@ export type Database = {
           overdue_amount: number | null
           overdue_since: string | null
           pincode: string | null
+          preferred_language: string | null
           region_id: string | null
           risk_band: Database["public"]["Enums"]["risk_band"] | null
           risk_score: number | null

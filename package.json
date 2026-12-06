@@ -15,7 +15,8 @@
     "verify:engine": "tsx scripts/verify-engine.ts",
     "sweep:promises": "tsx scripts/run-sweep.ts",
     "verify:field": "tsx scripts/verify-field.ts",
-    "verify:payments": "tsx scripts/verify-payments.ts"
+    "verify:payments": "tsx scripts/verify-payments.ts",
+    "verify:transcribe": "tsx scripts/verify-transcribe.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

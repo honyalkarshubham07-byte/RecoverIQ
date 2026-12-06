@@ -218,6 +218,23 @@ async function main() {
     const vCount = async (c: SupabaseClient) => (await c.from("visits").select("id", { count: "exact", head: true }).eq("case_id", caseId)).count ?? 0;
     check("the L1 manager of the region sees the visits", (await vCount(vikram)) >= 2);
     check("the L1 manager of another region sees none", (await vCount(suresh)) === 0);
+        // 11. contacts_today and contact_cap on the worklist
+    const wlA = await agentC.from("case_worklist").select("contacts_today,contact_cap").eq("id", caseId).single();
+    check("contacts from earlier days do not count toward today",
+      wlA.data?.contacts_today === 0 && wlA.data?.contact_cap === 3, JSON.stringify(wlA.data));
+    const nowIst = new Date(Date.now() + IST_MS);
+    const istHours = nowIst.getUTCHours() + nowIst.getUTCMinutes() / 60;
+    if (istHours > 8.1 && istHours < 18.9) {
+      const todayVisit = await agentC.from("visits").insert({
+        id: randomUUID(), case_id: caseId, agent_id: me,
+        checked_in_at: new Date(Date.now() - 60_000).toISOString(), ...pos, outcome: "not_home",
+      });
+      check("a visit today can be logged inside the window", !todayVisit.error, todayVisit.error?.message ?? "");
+      const wlB = await agentC.from("case_worklist").select("contacts_today").eq("id", caseId).single();
+      check("contacts_today counts today's visit", wlB.data?.contacts_today === 1, JSON.stringify(wlB.data));
+    } else {
+      console.log("SKIP  same-day visit check (outside the 08:00-19:00 contact window right now)");
+    }
   } finally {
     await cleanup();
   }

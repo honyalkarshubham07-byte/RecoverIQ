@@ -27,6 +27,11 @@ export async function proxy(request: NextRequest) {
   const isPublic = PUBLIC_PATHS.some((p) => path.startsWith(p));
 
   if (!user && !isPublic) {
+    if (path.startsWith("/api/")) {
+      // Routes that accept a bearer token validate it themselves.
+      if (request.headers.get("authorization")?.startsWith("Bearer ")) return response;
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+    }
     return NextResponse.redirect(new URL("/login", request.url));
   }
   if (user && path === "/login") {
