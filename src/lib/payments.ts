@@ -62,3 +62,30 @@ export async function startCollection(input: unknown): Promise<CollectionResult>
     return { ok: false, error: "The payment gateway is unavailable. Please try again." };
   }
 }
+// System-initiated link for digital self-cure (no agent involved).
+export async function ensureSystemPaymentLink(caseId: string): Promise<{ paymentId: string; shortUrl: string } | null> {
+  const admin = createAdminClient();
+  const paymentId = randomUUID();
+  const { data, error } = await admin.rpc("begin_system_payment", { p_payment_id: paymentId, p_case_id: caseId });
+  if (error) {
+    console.error("begin_system_payment failed", error.message);
+    return null;
+  }
+  const begun = data as unknown as { payment_id: string; amount: number; short_url?: string | null; reused: boolean };
+  if (begun.reused) return begun.short_url ? { paymentId: begun.payment_id, shortUrl: begun.short_url } : null;
+
+  const { data: c } = await admin.from("cases").select("account_masked").eq("id", caseId).single();
+  try {
+    const link = await createPaymentLink({
+      amountRupees: Number(begun.amount),
+      referenceId: paymentId,
+      description: `Overdue payment for account ${c?.account_masked ?? ""}`,
+    });
+    await admin.from("payments").update({ gateway_order_id: link.id, short_url: link.short_url }).eq("id", paymentId);
+    return { paymentId, shortUrl: link.short_url };
+  } catch (e) {
+    console.error("system payment link failed", e instanceof Error ? e.message : e);
+    await admin.from("payments").update({ status: "failed", failure_reason: "gateway_error" }).eq("id", paymentId);
+    return null;
+  }
+}

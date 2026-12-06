@@ -81,12 +81,12 @@ async function main() {
 
   const ids = [caseId, fieldCaseId];
   const before: Record<string, Set<string>> = {};
-  for (const t of ["payments", "case_events"]) for (const id of ids) {
+  for (const t of ["nudges", "payments", "case_events"]) for (const id of ids) {
     const { data } = await admin.from(t).select("id").eq("case_id", id);
     before[`${t}:${id}`] = new Set((data ?? []).map((r: { id: string }) => r.id));
   }
   async function cleanup() {
-    for (const t of ["payments", "case_events"]) for (const id of ids) {
+    for (const t of ["nudges", "payments", "case_events"]) for (const id of ids) {
       const { data } = await admin.from(t).select("id").eq("case_id", id);
       const del = (data ?? []).map((r: { id: string }) => r.id).filter((x: string) => !before[`${t}:${id}`].has(x));
       if (del.length) await admin.from(t).delete().in("id", del);
@@ -210,6 +210,7 @@ async function main() {
     const pe = await agentC.from("payment_events").select("gateway_event_id").limit(1);
     check("an agent cannot read raw gateway events", !!pe.error || (pe.data ?? []).length === 0);
   } finally {
+    await new Promise((r) => setTimeout(r, 3000)); // let background receipt nudges finish before cleanup
     await cleanup();
   }
 

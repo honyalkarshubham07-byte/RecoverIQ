@@ -744,32 +744,50 @@ export type Database = {
       }
       nudges: {
         Row: {
+          attempts: number
           blocked_reason: string | null
           case_id: string
           channel: Database["public"]["Enums"]["nudge_channel"]
+          claimed_at: string | null
           created_at: string
+          error: string | null
           id: string
+          idempotency_key: string | null
+          kind: string
+          payment_id: string | null
           provider_message_id: string | null
           sent_at: string | null
           status: Database["public"]["Enums"]["nudge_status"]
         }
         ComputedFields: never
         Insert: {
+          attempts?: number
           blocked_reason?: string | null
           case_id: string
           channel: Database["public"]["Enums"]["nudge_channel"]
+          claimed_at?: string | null
           created_at?: string
+          error?: string | null
           id?: string
+          idempotency_key?: string | null
+          kind?: string
+          payment_id?: string | null
           provider_message_id?: string | null
           sent_at?: string | null
           status?: Database["public"]["Enums"]["nudge_status"]
         }
         Update: {
+          attempts?: number
           blocked_reason?: string | null
           case_id?: string
           channel?: Database["public"]["Enums"]["nudge_channel"]
+          claimed_at?: string | null
           created_at?: string
+          error?: string | null
           id?: string
+          idempotency_key?: string | null
+          kind?: string
+          payment_id?: string | null
           provider_message_id?: string | null
           sent_at?: string | null
           status?: Database["public"]["Enums"]["nudge_status"]
@@ -794,6 +812,13 @@ export type Database = {
             columns: ["case_id"]
             isOneToOne: false
             referencedRelation: "cases"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "nudges_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
             referencedColumns: ["id"]
           },
         ]
@@ -1441,9 +1466,47 @@ export type Database = {
         }
         Returns: Json
       }
+      begin_system_payment: {
+        Args: { p_case_id: string; p_payment_id: string }
+        Returns: Json
+      }
+      can_nudge: {
+        Args: {
+          p_at?: string
+          p_case_id: string
+          p_channel: string
+          p_kind?: string
+        }
+        Returns: string
+      }
+      claim_nudges: {
+        Args: { p_at?: string; p_case_ids?: string[]; p_limit?: number }
+        Returns: Json
+      }
+      enqueue_nudge: {
+        Args: {
+          p_actor?: string
+          p_at?: string
+          p_case_id: string
+          p_channel: string
+          p_idempotency_key?: string
+          p_kind: string
+          p_payment_id?: string
+        }
+        Returns: Json
+      }
       intake_overdue_accounts: {
         Args: { p_actor?: string; p_rows: Json }
         Returns: Json
+      }
+      mark_nudge: {
+        Args: {
+          p_detail?: string
+          p_id: string
+          p_provider_id?: string
+          p_status: string
+        }
+        Returns: undefined
       }
       reassign_case: {
         Args: { p_agent_id: string; p_case_id: string; p_reason: string }

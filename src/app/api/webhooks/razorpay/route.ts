@@ -1,5 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { after } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { queueReceiptNudges } from "@/lib/nudges/dispatch";
 import type { Json } from "@/types/database";
 
 export const runtime = "nodejs";
@@ -16,7 +18,6 @@ export async function POST(request: Request) {
   const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
   if (!secret) return new Response("webhook not configured", { status: 500 });
 
-  // Verify the exact bytes Razorpay signed, before parsing anything.
   const raw = Buffer.from(await request.arrayBuffer());
   if (!validSignature(raw, request.headers.get("x-razorpay-signature"), secret)) {
     return new Response("invalid signature", { status: 400 });
@@ -36,9 +37,20 @@ export async function POST(request: Request) {
     p_event: event,
   });
   if (error) {
-    // 500 makes Razorpay retry; the whole event rolled back, so a retry is safe.
     console.error("apply_payment_event failed", eventId, error.message);
     return new Response("processing failed", { status: 500 });
+  }
+
+  const result = data as unknown as { result?: string; receipt_no?: string } | null;
+  if (result?.result === "confirmed" && result.receipt_no) {
+    const receiptNo = result.receipt_no;
+    after(async () => {
+      try {
+        await queueReceiptNudges(receiptNo);
+      } catch (e) {
+        console.error("receipt nudge failed", e instanceof Error ? e.message : e);
+      }
+    });
   }
   return Response.json(data);
 }
