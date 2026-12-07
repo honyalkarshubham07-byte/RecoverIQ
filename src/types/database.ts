@@ -73,6 +73,13 @@ export type Database = {
             foreignKeyName: "agent_profiles_agent_id_fkey"
             columns: ["agent_id"]
             isOneToOne: true
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "agent_profiles_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: true
             referencedRelation: "agent_workload"
             referencedColumns: ["agent_id"]
           },
@@ -138,6 +145,8 @@ export type Database = {
           language: string
           recorded_at: string
           sentiment: number | null
+          sentiment_score: number | null
+          sentiment_terms: Json | null
           source: string
         }
         ComputedFields: never
@@ -150,6 +159,8 @@ export type Database = {
           language?: string
           recorded_at?: string
           sentiment?: number | null
+          sentiment_score?: number | null
+          sentiment_terms?: Json | null
           source: string
         }
         Update: {
@@ -161,9 +172,18 @@ export type Database = {
           language?: string
           recorded_at?: string
           sentiment?: number | null
+          sentiment_score?: number | null
+          sentiment_terms?: Json | null
           source?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "borrower_notes_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
           {
             foreignKeyName: "borrower_notes_agent_id_fkey"
             columns: ["agent_id"]
@@ -184,6 +204,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "case_overview"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "borrower_notes_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_sentiment"
+            referencedColumns: ["case_id"]
           },
           {
             foreignKeyName: "borrower_notes_case_id_fkey"
@@ -344,6 +371,13 @@ export type Database = {
             foreignKeyName: "call_logs_agent_id_fkey"
             columns: ["agent_id"]
             isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "call_logs_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
             referencedRelation: "agent_workload"
             referencedColumns: ["agent_id"]
           },
@@ -360,6 +394,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "case_overview"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "call_logs_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_sentiment"
+            referencedColumns: ["case_id"]
           },
           {
             foreignKeyName: "call_logs_case_id_fkey"
@@ -408,6 +449,13 @@ export type Database = {
             foreignKeyName: "case_events_actor_id_fkey"
             columns: ["actor_id"]
             isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "case_events_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
             referencedRelation: "agent_workload"
             referencedColumns: ["agent_id"]
           },
@@ -424,6 +472,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "case_overview"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "case_events_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_sentiment"
+            referencedColumns: ["case_id"]
           },
           {
             foreignKeyName: "case_events_case_id_fkey"
@@ -521,6 +576,13 @@ export type Database = {
             foreignKeyName: "cases_assigned_agent_id_fkey"
             columns: ["assigned_agent_id"]
             isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "cases_assigned_agent_id_fkey"
+            columns: ["assigned_agent_id"]
+            isOneToOne: false
             referencedRelation: "agent_workload"
             referencedColumns: ["agent_id"]
           },
@@ -544,6 +606,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "branches"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cases_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_by_branch"
+            referencedColumns: ["branch_id"]
           },
           {
             foreignKeyName: "cases_region_id_fkey"
@@ -578,6 +647,13 @@ export type Database = {
           value?: NonNullable<Json>
         }
         Relationships: [
+          {
+            foreignKeyName: "config_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
           {
             foreignKeyName: "config_updated_by_fkey"
             columns: ["updated_by"]
@@ -641,6 +717,13 @@ export type Database = {
             foreignKeyName: "disputes_case_id_fkey"
             columns: ["case_id"]
             isOneToOne: false
+            referencedRelation: "case_sentiment"
+            referencedColumns: ["case_id"]
+          },
+          {
+            foreignKeyName: "disputes_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
             referencedRelation: "case_worklist"
             referencedColumns: ["id"]
           },
@@ -655,6 +738,13 @@ export type Database = {
             foreignKeyName: "disputes_owner_id_fkey"
             columns: ["owner_id"]
             isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "disputes_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
             referencedRelation: "agent_workload"
             referencedColumns: ["agent_id"]
           },
@@ -664,6 +754,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "disputes_raised_by_fkey"
+            columns: ["raised_by"]
+            isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
           },
           {
             foreignKeyName: "disputes_raised_by_fkey"
@@ -740,6 +837,13 @@ export type Database = {
             referencedRelation: "branches"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "loan_accounts_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_by_branch"
+            referencedColumns: ["branch_id"]
+          },
         ]
       }
       nudges: {
@@ -799,6 +903,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "case_overview"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "nudges_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_sentiment"
+            referencedColumns: ["case_id"]
           },
           {
             foreignKeyName: "nudges_case_id_fkey"
@@ -907,6 +1018,13 @@ export type Database = {
             foreignKeyName: "payments_case_id_fkey"
             columns: ["case_id"]
             isOneToOne: false
+            referencedRelation: "case_sentiment"
+            referencedColumns: ["case_id"]
+          },
+          {
+            foreignKeyName: "payments_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
             referencedRelation: "case_worklist"
             referencedColumns: ["id"]
           },
@@ -916,6 +1034,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "cases"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
           },
           {
             foreignKeyName: "payments_created_by_fkey"
@@ -974,6 +1099,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "profiles_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_by_branch"
+            referencedColumns: ["branch_id"]
+          },
+          {
             foreignKeyName: "profiles_region_id_fkey"
             columns: ["region_id"]
             isOneToOne: false
@@ -1026,6 +1158,13 @@ export type Database = {
             foreignKeyName: "promises_to_pay_case_id_fkey"
             columns: ["case_id"]
             isOneToOne: false
+            referencedRelation: "case_sentiment"
+            referencedColumns: ["case_id"]
+          },
+          {
+            foreignKeyName: "promises_to_pay_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
             referencedRelation: "case_worklist"
             referencedColumns: ["id"]
           },
@@ -1035,6 +1174,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "cases"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promises_to_pay_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
           },
           {
             foreignKeyName: "promises_to_pay_created_by_fkey"
@@ -1112,6 +1258,13 @@ export type Database = {
             foreignKeyName: "risk_scores_case_id_fkey"
             columns: ["case_id"]
             isOneToOne: false
+            referencedRelation: "case_sentiment"
+            referencedColumns: ["case_id"]
+          },
+          {
+            foreignKeyName: "risk_scores_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
             referencedRelation: "case_worklist"
             referencedColumns: ["id"]
           },
@@ -1123,6 +1276,28 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      sentiment_terms: {
+        Row: {
+          id: number
+          lang: string
+          term: string
+          weight: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: never
+          lang: string
+          term: string
+          weight: number
+        }
+        Update: {
+          id?: never
+          lang?: string
+          term?: string
+          weight?: number
+        }
+        Relationships: []
       }
       transcriptions: {
         Row: {
@@ -1163,6 +1338,13 @@ export type Database = {
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "transcriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
           {
             foreignKeyName: "transcriptions_user_id_fkey"
             columns: ["user_id"]
@@ -1219,6 +1401,13 @@ export type Database = {
             foreignKeyName: "visits_agent_id_fkey"
             columns: ["agent_id"]
             isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "visits_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
             referencedRelation: "agent_workload"
             referencedColumns: ["agent_id"]
           },
@@ -1235,6 +1424,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "case_overview"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visits_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_sentiment"
+            referencedColumns: ["case_id"]
           },
           {
             foreignKeyName: "visits_case_id_fkey"
@@ -1259,6 +1455,7 @@ export type Database = {
           id: string
           metrics: NonNullable<Json>
           proposed_weights: NonNullable<Json>
+          review_note: string | null
           reviewed_at: string | null
           reviewed_by: string | null
           status: Database["public"]["Enums"]["proposal_status"]
@@ -1270,6 +1467,7 @@ export type Database = {
           id?: string
           metrics: NonNullable<Json>
           proposed_weights: NonNullable<Json>
+          review_note?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: Database["public"]["Enums"]["proposal_status"]
@@ -1280,11 +1478,19 @@ export type Database = {
           id?: string
           metrics?: NonNullable<Json>
           proposed_weights?: NonNullable<Json>
+          review_note?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: Database["public"]["Enums"]["proposal_status"]
         }
         Relationships: [
+          {
+            foreignKeyName: "weight_proposals_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
           {
             foreignKeyName: "weight_proposals_reviewed_by_fkey"
             columns: ["reviewed_by"]
@@ -1303,6 +1509,39 @@ export type Database = {
       }
     }
     Views: {
+      agent_performance: {
+        Row: {
+          active_cases: number | null
+          agent_id: string | null
+          assigned_overdue: number | null
+          branch_id: string | null
+          calls_30d: number | null
+          full_name: string | null
+          paid_cases: number | null
+          promises_broken_30d: number | null
+          promises_kept_30d: number | null
+          recovered_amount: number | null
+          recovery_rate_pct: number | null
+          visits_30d: number | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "profiles_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profiles_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_by_branch"
+            referencedColumns: ["branch_id"]
+          },
+        ]
+      }
       agent_workload: {
         Row: {
           active_cases: number | null
@@ -1320,6 +1559,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "branches"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "profiles_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_by_branch"
+            referencedColumns: ["branch_id"]
           },
         ]
       }
@@ -1356,6 +1602,13 @@ export type Database = {
             foreignKeyName: "cases_assigned_agent_id_fkey"
             columns: ["assigned_agent_id"]
             isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "cases_assigned_agent_id_fkey"
+            columns: ["assigned_agent_id"]
+            isOneToOne: false
             referencedRelation: "agent_workload"
             referencedColumns: ["agent_id"]
           },
@@ -1374,6 +1627,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "cases_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_by_branch"
+            referencedColumns: ["branch_id"]
+          },
+          {
             foreignKeyName: "cases_region_id_fkey"
             columns: ["region_id"]
             isOneToOne: false
@@ -1381,6 +1641,20 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      case_sentiment: {
+        Row: {
+          avg_sentiment: number | null
+          case_id: string | null
+          city: string | null
+          label: string | null
+          last_note_at: string | null
+          masked_name: string | null
+          notes_count: number | null
+          state: string | null
+        }
+        ComputedFields: never
+        Relationships: []
       }
       case_worklist: {
         Row: {
@@ -1421,6 +1695,13 @@ export type Database = {
             foreignKeyName: "cases_assigned_agent_id_fkey"
             columns: ["assigned_agent_id"]
             isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "cases_assigned_agent_id_fkey"
+            columns: ["assigned_agent_id"]
+            isOneToOne: false
             referencedRelation: "agent_workload"
             referencedColumns: ["agent_id"]
           },
@@ -1439,6 +1720,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "cases_branch_id_fkey"
+            columns: ["branch_id"]
+            isOneToOne: false
+            referencedRelation: "dashboard_by_branch"
+            referencedColumns: ["branch_id"]
+          },
+          {
             foreignKeyName: "cases_region_id_fkey"
             columns: ["region_id"]
             isOneToOne: false
@@ -1446,6 +1734,154 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      city_sentiment: {
+        Row: {
+          avg_sentiment: number | null
+          borrowers_with_notes: number | null
+          city: string | null
+          label: string | null
+          notes_count: number | null
+          state: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      collections_by_day: {
+        Row: {
+          amount: number | null
+          day: string | null
+          payments: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      dashboard_ageing: {
+        Row: {
+          amount_remaining: number | null
+          dpd_bucket: string | null
+          open_cases: number | null
+          overdue_amount: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      dashboard_by_branch: {
+        Row: {
+          branch_id: string | null
+          branch_name: string | null
+          city: string | null
+          collection_rate_pct: number | null
+          open_cases: number | null
+          overdue_total: number | null
+          recovered_total: number | null
+          region_name: string | null
+          state: string | null
+          total_cases: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      dashboard_kpis: {
+        Row: {
+          broken_promises_30d: number | null
+          calls_total: number | null
+          collection_rate_pct: number | null
+          cost_per_100_recovered: number | null
+          cost_per_recovered_case: number | null
+          default_cases: number | null
+          dispute_cases: number | null
+          escalated_cases: number | null
+          estimated_cost: number | null
+          open_cases: number | null
+          open_promises: number | null
+          overdue_total: number | null
+          paid_cases: number | null
+          recovered_total: number | null
+          total_cases: number | null
+          visits_total: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      live_field_activity: {
+        Row: {
+          account_masked: string | null
+          accuracy_m: number | null
+          agent_id: string | null
+          agent_name: string | null
+          case_id: string | null
+          checked_in_at: string | null
+          city: string | null
+          id: string | null
+          lat: number | null
+          lng: number | null
+          outcome: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "visits_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agent_performance"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "visits_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agent_workload"
+            referencedColumns: ["agent_id"]
+          },
+          {
+            foreignKeyName: "visits_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visits_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_overview"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visits_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_sentiment"
+            referencedColumns: ["case_id"]
+          },
+          {
+            foreignKeyName: "visits_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "case_worklist"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visits_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "cases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      state_sentiment: {
+        Row: {
+          avg_sentiment: number | null
+          borrowers_with_notes: number | null
+          cities: number | null
+          label: string | null
+          notes_count: number | null
+          state: string | null
+        }
+        ComputedFields: never
+        Relationships: []
       }
     }
     Functions: {
@@ -1469,6 +1905,19 @@ export type Database = {
       begin_system_payment: {
         Args: { p_case_id: string; p_payment_id: string }
         Returns: Json
+      }
+      branch_leaderboard: {
+        Args: { p_days?: number }
+        Returns: {
+          agent_id: string
+          cases_paid: number
+          full_name: string
+          is_me: boolean
+          promises_kept: number
+          rank: number
+          recovered_amount: number
+          visits: number
+        }[]
       }
       can_nudge: {
         Args: {
@@ -1508,6 +1957,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      propose_risk_weights: { Args: Record<PropertyKey, never>; Returns: Json }
       reassign_case: {
         Args: { p_agent_id: string; p_case_id: string; p_reason: string }
         Returns: undefined
@@ -1516,9 +1966,17 @@ export type Database = {
         Args: { p_dispute_id: string; p_note: string; p_outcome: string }
         Returns: undefined
       }
+      review_weight_proposal: {
+        Args: { p_decision: string; p_id: string; p_note: string }
+        Returns: Json
+      }
       score_cases: {
         Args: { p_actor?: string; p_case_ids?: string[] }
         Returns: Json
+      }
+      sentiment_label: {
+        Args: { p_avg: number; p_min?: number; p_n: number }
+        Returns: string
       }
       sweep_promises: { Args: { p_actor?: string }; Returns: Json }
       sync_agent_batch: { Args: { p_items: Json }; Returns: Json }
