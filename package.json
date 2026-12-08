@@ -22,7 +22,8 @@
     "seed:activity": "tsx scripts/seed-activity.ts",
     "verify:insights": "tsx scripts/verify-insights.ts",
     "verify:hardening": "tsx scripts/verify-hardening.ts",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "guard": "node scripts/guard-frontend.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
