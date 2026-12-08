@@ -20,7 +20,9 @@
     "nudges:run": "tsx scripts/run-nudges.ts",
     "verify:nudges": "tsx scripts/verify-nudges.ts",
     "seed:activity": "tsx scripts/seed-activity.ts",
-    "verify:insights": "tsx scripts/verify-insights.ts"
+    "verify:insights": "tsx scripts/verify-insights.ts",
+    "verify:hardening": "tsx scripts/verify-hardening.ts",
+    "smoke": "tsx scripts/smoke.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

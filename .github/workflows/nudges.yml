@@ -1,0 +1,19 @@
+name: nudges
+on:
+  schedule:
+    - cron: "*/30 3-13 * * *"   # 08:30 to 19:00 IST
+  workflow_dispatch: {}
+concurrency:
+  group: nudges
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run nudge cycle
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail --silent --show-error --max-time 90 -X POST \
+            -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron/nudges"

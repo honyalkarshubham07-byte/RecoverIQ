@@ -97,6 +97,7 @@ export type Database = {
           action: string
           actor_id: string | null
           actor_role: string | null
+          chain_v: number
           created_at: string
           entity: string
           entity_id: string | null
@@ -111,6 +112,7 @@ export type Database = {
           action: string
           actor_id?: string | null
           actor_role?: string | null
+          chain_v?: number
           created_at?: string
           entity: string
           entity_id?: string | null
@@ -124,6 +126,7 @@ export type Database = {
           action?: string
           actor_id?: string | null
           actor_role?: string | null
+          chain_v?: number
           created_at?: string
           entity?: string
           entity_id?: string | null
@@ -231,25 +234,28 @@ export type Database = {
       borrower_pii: {
         Row: {
           address: string | null
+          anonymised_at: string | null
           borrower_id: string
           email: string | null
           full_name: string
-          phone: string
+          phone: string | null
         }
         ComputedFields: never
         Insert: {
           address?: string | null
+          anonymised_at?: string | null
           borrower_id: string
           email?: string | null
           full_name: string
-          phone: string
+          phone?: string | null
         }
         Update: {
           address?: string | null
+          anonymised_at?: string | null
           borrower_id?: string
           email?: string | null
           full_name?: string
-          phone?: string
+          phone?: string | null
         }
         Relationships: [
           {
@@ -1893,6 +1899,10 @@ export type Database = {
         Args: { p_event: Json; p_event_id: string }
         Returns: Json
       }
+      apply_retention: {
+        Args: { p_actor?: string; p_case_ids?: string[] }
+        Returns: Json
+      }
       begin_payment: {
         Args: {
           p_actor: string
@@ -1980,6 +1990,7 @@ export type Database = {
       }
       sweep_promises: { Args: { p_actor?: string }; Returns: Json }
       sync_agent_batch: { Args: { p_items: Json }; Returns: Json }
+      verify_audit_chain: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       case_channel: "unrouted" | "field" | "digital"
