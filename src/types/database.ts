@@ -1942,6 +1942,7 @@ export type Database = {
         Args: { p_at?: string; p_case_ids?: string[]; p_limit?: number }
         Returns: Json
       }
+      cron_status: { Args: Record<PropertyKey, never>; Returns: Json }
       enqueue_nudge: {
         Args: {
           p_actor?: string

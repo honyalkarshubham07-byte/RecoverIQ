@@ -10,7 +10,7 @@ export default async function ManagerPage() {
 
   return (
     <RoleShell
-      role="manager"
+      role={profile.role === "l2_manager" ? "l2_manager" : "l1_manager"}
       userName={profile.full_name}
       userRoleLabel={roleLabel}
     >

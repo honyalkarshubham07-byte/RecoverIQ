@@ -16,6 +16,9 @@ async function main() {
   console.log(`Smoke test against ${base}\n`);
   const login = await call("/login");
   check("the login page loads", login.status === 200, String(login.status));
+  const health = await call("/api/health");
+  const hb = (await health.json().catch(() => null)) as { status?: string } | null;
+  check("the health endpoint reports ok", health.status === 200 && hb?.status === "ok", String(health.status));
 
   for (const p of ["/", "/agent", "/manager", "/executive"]) {
     const r = await call(p);

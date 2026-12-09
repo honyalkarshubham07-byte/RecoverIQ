@@ -9,12 +9,14 @@ import {
   LogOut,
   type LucideIcon,
 } from "lucide-react";
+import { DemoDataBadge } from "@/components/ui/demo-badge";
 import { cn } from "@/lib/utils";
 
 export interface NavItem {
   href: string;
   label: string;
   icon: LucideIcon;
+  exact?: boolean;
 }
 
 export interface AppShellProps {
@@ -22,13 +24,22 @@ export interface AppShellProps {
   userName: string;
   userRoleLabel: string;
   onSignOut: () => void;
+  demoMode?: boolean;
+  statusSlot?: React.ReactNode;
   children: React.ReactNode;
+}
+
+function isNavItemActive(pathname: string, item: NavItem): boolean {
+  if (item.exact) {
+    return pathname === item.href;
+  }
+  return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }
 
 /**
  * Responsive shell:
- * - Desktop: collapsible 240px left sidebar with user menu and sign-out at the bottom.
- * - Mobile: bottom tab bar (3 to 4 items) with safe-area padding and >= 44px tap targets,
+ * - Desktop: collapsible 240px deep-teal left sidebar with user menu and sign-out at the bottom.
+ * - Mobile: bottom tab bar (up to 4 items) with safe-area padding and >= 44px tap targets,
  *   plus a compact top bar with direct sign-out (always <= 2 taps).
  */
 export function AppShell({
@@ -36,6 +47,8 @@ export function AppShell({
   userName,
   userRoleLabel,
   onSignOut,
+  demoMode = false,
+  statusSlot,
   children,
 }: AppShellProps) {
   const pathname = usePathname();
@@ -47,17 +60,22 @@ export function AppShell({
       <aside
         aria-label="Primary navigation"
         className={cn(
-          "hidden md:flex md:flex-col md:border-r md:border-border md:bg-sidebar transition-[width] duration-150",
+          "hidden md:flex md:flex-col md:border-r md:border-sidebar-border md:bg-sidebar md:text-sidebar-foreground transition-[width] duration-150",
           collapsed ? "md:w-18" : "md:w-60"
         )}
       >
-        <div className="flex h-14 items-center justify-between border-b border-border px-4">
+        <div className="flex h-14 items-center justify-between border-b border-sidebar-border px-4">
           {!collapsed ? (
-            <span className="text-lg font-bold tracking-tight text-foreground">
-              RecoverIQ
-            </span>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-lg font-bold tracking-tight text-sidebar-foreground">
+                RecoverIQ
+              </span>
+            </div>
           ) : (
-            <span className="text-base font-bold text-foreground" aria-label="RecoverIQ">
+            <span
+              className="text-base font-bold text-sidebar-foreground"
+              aria-label="RecoverIQ"
+            >
               RQ
             </span>
           )}
@@ -65,7 +83,7 @@ export function AppShell({
             type="button"
             onClick={() => setCollapsed((prev) => !prev)}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground"
+            className="inline-flex size-10 items-center justify-center rounded-lg text-sidebar-foreground/80 transition-colors duration-150 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring"
           >
             {collapsed ? (
               <ChevronRight className="size-5" strokeWidth={1.75} aria-hidden="true" />
@@ -78,8 +96,7 @@ export function AppShell({
         <nav className="flex flex-1 flex-col gap-1 p-2">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const active =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const active = isNavItemActive(pathname, item);
             return (
               <Link
                 key={item.href}
@@ -87,27 +104,30 @@ export function AppShell({
                 aria-label={collapsed ? item.label : undefined}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150",
+                  "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
                   active
-                    ? "bg-accent text-primary"
-                    : "text-foreground hover:bg-secondary",
+                    ? "bg-sidebar-accent text-sidebar-primary font-semibold"
+                    : "text-sidebar-foreground/85 hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground",
                   collapsed && "justify-center px-0"
                 )}
               >
                 <Icon className="size-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                {!collapsed ? <span>{item.label}</span> : null}
+                {!collapsed ? <span className="truncate">{item.label}</span> : null}
               </Link>
             );
           })}
         </nav>
 
-        <div className="border-t border-border p-3">
+        <div className="border-t border-sidebar-border p-3">
           {!collapsed ? (
-            <div className="mb-2 px-1">
-              <p className="truncate text-sm font-semibold text-foreground">
-                {userName}
-              </p>
-              <p className="truncate text-caption text-muted-foreground">
+            <div className="mb-2 flex flex-col gap-1 px-1">
+              <div className="flex items-center justify-between gap-2">
+                <p className="truncate text-sm font-semibold text-sidebar-foreground">
+                  {userName}
+                </p>
+                {demoMode ? <DemoDataBadge /> : null}
+              </div>
+              <p className="truncate text-caption text-sidebar-foreground/75">
                 {userRoleLabel}
               </p>
             </div>
@@ -117,7 +137,7 @@ export function AppShell({
             onClick={onSignOut}
             aria-label="Sign out"
             className={cn(
-              "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary",
+              "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground transition-colors duration-150 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar-ring",
               collapsed && "justify-center px-0"
             )}
           >
@@ -130,17 +150,23 @@ export function AppShell({
       {/* Main content area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile top header with 1-tap sign-out */}
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-card px-4 md:hidden">
-          <span className="text-lg font-bold text-foreground">RecoverIQ</span>
-          <button
-            type="button"
-            onClick={onSignOut}
-            aria-label="Sign out"
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-foreground hover:bg-secondary"
-          >
-            <LogOut className="size-5" strokeWidth={1.75} aria-hidden="true" />
-            <span>Sign out</span>
-          </button>
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-border bg-card px-4 md:hidden">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-lg font-bold text-foreground">RecoverIQ</span>
+            {demoMode ? <DemoDataBadge /> : null}
+          </div>
+          <div className="flex items-center gap-1">
+            {statusSlot}
+            <button
+              type="button"
+              onClick={onSignOut}
+              aria-label="Sign out"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-foreground hover:bg-secondary"
+            >
+              <LogOut className="size-5" strokeWidth={1.75} aria-hidden="true" />
+              <span>Sign out</span>
+            </button>
+          </div>
         </header>
 
         <main className="mx-auto w-full max-w-[1200px] flex-1 p-4 pb-24 md:p-6 md:pb-8">
@@ -157,16 +183,15 @@ export function AppShell({
         <div className="grid auto-cols-fr grid-flow-col">
           {navItems.slice(0, 4).map((item) => {
             const Icon = item.icon;
-            const active =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const active = isNavItemActive(pathname, item);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-14 flex-col items-center justify-center gap-1 px-2 py-1.5 text-xs font-medium transition-colors duration-150",
-                  active ? "text-primary" : "text-muted-foreground"
+                  "flex min-h-14 flex-col items-center justify-center gap-1 px-2 py-1.5 text-caption font-medium transition-colors duration-150",
+                  active ? "text-primary font-semibold" : "text-muted-foreground"
                 )}
               >
                 <Icon className="size-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />

@@ -2,33 +2,55 @@
 
 import * as React from "react";
 import {
+  AlertTriangle,
+  ArrowUpRight,
   BarChart3,
   Briefcase,
-  ClipboardList,
+  Building2,
+  CalendarCheck,
   LayoutDashboard,
   MapPin,
+  MessageSquareText,
+  Settings,
+  ShieldCheck,
+  SlidersHorizontal,
+  TrendingUp,
   Users,
 } from "lucide-react";
 import { signOut } from "@/app/login/actions";
 import { AppShell, type NavItem } from "@/components/ui/app-shell";
 
-type ShellRole = "agent" | "manager" | "executive";
+export type ShellRole = "agent" | "l2_manager" | "l1_manager" | "executive";
 
 const NAV_BY_ROLE: Record<ShellRole, NavItem[]> = {
   agent: [
-    { href: "/agent", label: "Cases", icon: Briefcase },
-    { href: "/agent#visits", label: "Visits", icon: MapPin },
-    { href: "/agent#promises", label: "Promises", icon: ClipboardList },
+    { href: "/agent", label: "Cases", icon: Briefcase, exact: true },
+    { href: "/agent/visits", label: "Visits", icon: MapPin },
+    { href: "/agent/promises", label: "Promises", icon: CalendarCheck },
+    { href: "/agent/progress", label: "Progress", icon: TrendingUp },
   ],
-  manager: [
-    { href: "/manager", label: "Portfolio", icon: LayoutDashboard },
-    { href: "/manager#team", label: "Team", icon: Users },
-    { href: "/manager#escalations", label: "Escalations", icon: ClipboardList },
+  l2_manager: [
+    { href: "/manager", label: "Portfolio", icon: LayoutDashboard, exact: true },
+    { href: "/manager/team", label: "Team", icon: Users },
+    { href: "/manager/disputes", label: "Disputes", icon: AlertTriangle },
+    { href: "/manager/escalations", label: "Escalations", icon: ArrowUpRight },
+    { href: "/manager/live", label: "Live Field", icon: MapPin },
+  ],
+  l1_manager: [
+    { href: "/manager", label: "Portfolio", icon: LayoutDashboard, exact: true },
+    { href: "/manager/team", label: "Team", icon: Users },
+    { href: "/manager/disputes", label: "Disputes", icon: AlertTriangle },
+    { href: "/manager/escalations", label: "Escalations", icon: ArrowUpRight },
+    { href: "/manager/live", label: "Live Field", icon: MapPin },
+    { href: "/manager/learning", label: "Learning Loop", icon: SlidersHorizontal },
   ],
   executive: [
-    { href: "/executive", label: "Overview", icon: BarChart3 },
-    { href: "/executive#branches", label: "Branches", icon: LayoutDashboard },
-    { href: "/executive#compliance", label: "Compliance", icon: ClipboardList },
+    { href: "/executive", label: "Overview", icon: BarChart3, exact: true },
+    { href: "/executive/branches", label: "Branches", icon: Building2 },
+    { href: "/executive/sentiment", label: "Sentiment", icon: MessageSquareText },
+    { href: "/executive/learning", label: "Learning Loop", icon: SlidersHorizontal },
+    { href: "/executive/audit", label: "Audit Trail", icon: ShieldCheck },
+    { href: "/executive/config", label: "Config", icon: Settings },
   ],
 };
 
@@ -36,6 +58,8 @@ export interface RoleShellProps {
   role: ShellRole;
   userName: string;
   userRoleLabel: string;
+  demoMode?: boolean;
+  statusSlot?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -43,6 +67,8 @@ export function RoleShell({
   role,
   userName,
   userRoleLabel,
+  demoMode = false,
+  statusSlot,
   children,
 }: RoleShellProps) {
   const [, startTransition] = React.useTransition();
@@ -58,6 +84,8 @@ export function RoleShell({
       navItems={NAV_BY_ROLE[role]}
       userName={userName}
       userRoleLabel={userRoleLabel}
+      demoMode={demoMode}
+      statusSlot={statusSlot}
       onSignOut={handleSignOut}
     >
       {children}
