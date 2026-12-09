@@ -23,7 +23,7 @@ async function login(email: string) {
   if (error || !data.user) throw new Error(`login failed for ${email}`);
   return { client: c, id: data.user.id };
 }
-const par = <T>(n: number, f: (i: number) => Promise<T>) => Promise.all(Array.from({ length: n }, (_, i) => f(i)));
+const par = <T>(n: number, f: (i: number) => PromiseLike<T>) => Promise.all(Array.from({ length: n }, (_, i) => f(i)));
 const tally = (xs: string[]) => xs.reduce<Record<string, number>>((a, x) => ((a[x] = (a[x] ?? 0) + 1), a), {});
 const IST_MS = 5.5 * 3600 * 1000;
 const istDay = (d: number) => new Date(Date.now() + IST_MS - d * 86400000).toISOString().slice(0, 10);
