@@ -25,7 +25,8 @@
     "smoke": "tsx scripts/smoke.ts",
     "guard": "node scripts/guard-frontend.mjs",
     "verify:concurrency": "tsx scripts/verify-concurrency.ts",
-    "preflight": "tsx scripts/preflight.ts"
+    "preflight": "tsx scripts/preflight.ts",
+    "simulate:payment": "tsx scripts/simulate-payment.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

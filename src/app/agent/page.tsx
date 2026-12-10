@@ -2,7 +2,6 @@ import { requireRole } from "@/lib/auth";
 import { PageHeader } from "@/components/layout/page-header";
 import { RoleShell } from "@/components/role-shell";
 import { Pagination } from "@/components/ui/pagination";
-import { OfflineQueueBanner } from "@/features/field-activity/components/offline-queue-banner";
 import { WorklistFiltersBar } from "@/features/cases/components/worklist-filters";
 import { WorklistList } from "@/features/cases/components/worklist-list";
 import { getAgentWorklist, getDemoModeFlag } from "@/features/cases/queries";
@@ -49,8 +48,6 @@ export default async function AgentPage({ searchParams }: AgentPageProps) {
           title="Assigned cases"
           description="Risk-sorted field recovery queue."
         />
-
-        <OfflineQueueBanner />
 
         <WorklistFiltersBar
           basePath="/agent"

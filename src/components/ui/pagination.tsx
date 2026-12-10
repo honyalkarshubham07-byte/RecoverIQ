@@ -9,7 +9,8 @@ export interface PaginationProps {
   page: number;
   pageSize: number;
   totalCount: number;
-  buildHref?: (page: number) => string;
+  prevHref?: string;
+  nextHref?: string;
   onPageChange?: (page: number) => void;
   className?: string;
 }
@@ -21,7 +22,8 @@ export function Pagination({
   page,
   pageSize,
   totalCount,
-  buildHref,
+  prevHref,
+  nextHref,
   onPageChange,
   className,
 }: PaginationProps) {
@@ -48,9 +50,9 @@ export function Pagination({
       </p>
 
       <div className="flex items-center gap-2">
-        {buildHref && hasPrev ? (
+        {prevHref && hasPrev ? (
           <Button variant="outline" size="default" asChild>
-            <Link href={buildHref(safePage - 1)}>
+            <Link href={prevHref}>
               <ChevronLeft className="size-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Previous</span>
             </Link>
@@ -71,9 +73,9 @@ export function Pagination({
           Page {safePage} of {totalPages}
         </span>
 
-        {buildHref && hasNext ? (
+        {nextHref && hasNext ? (
           <Button variant="outline" size="default" asChild>
-            <Link href={buildHref(safePage + 1)}>
+            <Link href={nextHref}>
               <span>Next</span>
               <ChevronRight className="size-4" strokeWidth={1.75} aria-hidden="true" />
             </Link>

@@ -12,10 +12,8 @@ import {
   FileText,
   IndianRupee,
   MapPin,
-  Mic,
   Phone,
 } from "lucide-react";
-import { VoiceRecorderSheet } from "@/features/field-activity/components/voice-recorder-sheet";
 import { collectPayment } from "@/app/actions/payments";
 import { Button } from "@/components/ui/button";
 import { InputField } from "@/components/ui/input";
@@ -78,7 +76,6 @@ export function CaseActionSheets({
   const router = useRouter();
   const { toast } = useToast();
   const [activeSheet, setActiveSheet] = React.useState<ActiveSheet>(null);
-  const [voiceOpen, setVoiceOpen] = React.useState(false);
   const [submitting, setSubmitting] = React.useState(false);
   const [formError, setFormError] = React.useState<string | null>(null);
 
@@ -453,16 +450,6 @@ export function CaseActionSheets({
           size="field"
           variant="outline"
           disabled={isClosed}
-          onClick={() => setVoiceOpen(true)}
-        >
-          <Mic className="size-4" strokeWidth={1.75} aria-hidden="true" />
-          <span>Voice note</span>
-        </Button>
-
-        <Button
-          size="field"
-          variant="outline"
-          disabled={isClosed}
           onClick={() => openSheet("promise")}
         >
           <CalendarCheck className="size-4" strokeWidth={1.75} aria-hidden="true" />
@@ -772,15 +759,6 @@ export function CaseActionSheets({
           )}
         </SheetContent>
       </Sheet>
-
-      <VoiceRecorderSheet
-        open={voiceOpen}
-        onOpenChange={setVoiceOpen}
-        caseId={caseId}
-        agentId={agentId}
-        preferredLanguage={preferredLanguage}
-        onTypeInstead={() => openSheet("note")}
-      />
     </div>
   );
 }

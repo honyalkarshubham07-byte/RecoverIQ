@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Public_Sans } from "next/font/google";
-import { SwRegister } from "@/components/layout/sw-register";
 import { ToastProvider } from "@/components/ui/toast";
 import "./globals.css";
 
@@ -18,7 +17,6 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "RecoverIQ",
   description: "Field and portfolio debt recovery operations platform.",
-  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -28,7 +26,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${publicSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <SwRegister />
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
