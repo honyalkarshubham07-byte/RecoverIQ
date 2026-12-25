@@ -36,12 +36,14 @@
     "verify:borrower": "tsx scripts/verify-borrower.ts",
     "verify:requests": "tsx scripts/verify-requests.ts",
     "qa": "node scripts/verify-all.mjs",
-    "verify:collect": "tsx scripts/verify-collect.ts"
+    "verify:collect": "tsx scripts/verify-collect.ts",
+    "demo:link": "tsx scripts/demo-portal-link.ts"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "@vercel/speed-insights": "^2.1.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
