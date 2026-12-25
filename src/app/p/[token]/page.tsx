@@ -1,12 +1,14 @@
-import { BorrowerPortalClient } from "@/features/borrower/components/borrower-portal-client";
+import type { Metadata } from "next";
+import { PortalApp } from "@/components/borrower/portal-app";
 
-interface BorrowerPortalPageProps {
-  params: Promise<{ token: string }>;
-}
+// The link token is in the address, so keep this page out of search results and never send it as a referrer.
+export const metadata: Metadata = {
+  title: "Your loan account",
+  robots: { index: false, follow: false },
+  referrer: "no-referrer",
+};
 
-export default async function BorrowerPortalPage({
-  params,
-}: BorrowerPortalPageProps) {
+export default async function BorrowerPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
-  return <BorrowerPortalClient token={token} />;
+  return <PortalApp token={token} />;
 }
