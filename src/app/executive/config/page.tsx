@@ -1,7 +1,8 @@
-import { Settings, Upload, Users } from "lucide-react";
+import { Settings, Users } from "lucide-react";
 import { requireRole } from "@/lib/auth";
 import { PageHeader } from "@/components/layout/page-header";
 import { RoleShell } from "@/components/role-shell";
+import { CsvImportPanel } from "@/components/admin/csv-import-panel";
 import { EmptyState } from "@/components/ui/states";
 import {
   Table,
@@ -32,7 +33,7 @@ export default async function ExecutiveConfigPage() {
       <div className="flex flex-col gap-6">
         <PageHeader
           title="Configuration &amp; operations"
-          description="Read-only operational thresholds and administrative tools."
+          description="Operational thresholds and administrative tools."
         />
 
         <Tabs defaultValue="thresholds">
@@ -73,16 +74,13 @@ export default async function ExecutiveConfigPage() {
           </TabsContent>
 
           <TabsContent value="import">
-            <EmptyState
-              icon={Upload}
-              message="CSV portfolio import UI is not enabled yet. Use the backend import script or API."
-            />
+            <CsvImportPanel />
           </TabsContent>
 
           <TabsContent value="users">
             <EmptyState
               icon={Users}
-              message="User administration is not available yet."
+              message="Staff accounts are set up by an administrator during the pilot. Self-service user management is planned."
             />
           </TabsContent>
         </Tabs>
